@@ -9,7 +9,9 @@ EFEITOS = {'ep01': {'impacto': [41.6], 'suspense': [53.2], 'fogo': (4, 10)},
            'he01': {'impacto': [3.5, 77.8] + KILLS, 'suspense': [3.6, 52.3, 131.5], 'chuva': [(37.5, 45)],
                     'fogo': (81, 88.9), 'fabrica': [(14, 25)], 'moeda': KILLS + [126.5, 129.4]},
            'he02': {'impacto': [4.8, 58, 62.5, 67, 86.6, 87.9, 89.2, 93.6], 'suspense': [0.2, 74.5, 111.4, 122],
-                    'chuva': [(0, 0.01)], 'moeda': [58, 62.5, 67], 'uivo': [0.8, 80.8], 'batimento': (93.8, 96.4), 'bipe': [96.4]}}.get(ep, {})
+                    'chuva': [(0, 0.01)], 'moeda': [58, 62.5, 67], 'uivo': [0.8, 80.8], 'batimento': (93.8, 96.4), 'bipe': [96.4]},
+           'he03': {'impacto': [57, 58.6, 60.2, 61.8, 63.4, 65, 66.6, 68.2, 88.8, 93.2], 'suspense': [0.2, 77.2, 124],
+                    'chuva': [(0, 0.01)], 'moeda': [57, 58.6, 60.2, 61.8, 63.4, 65, 66.6, 68.2, 97.5, 114.2], 'uivo': [0.6, 79.5]}}.get(ep, {})
 DUR = tl.DUR
 inp = ['-framerate', '30', '-i', 'frames/f%04d.png']
 for nome, _, _ in tl.FALAS: inp += ['-i', f'{pasta}/{nome}.mp3']

@@ -130,3 +130,75 @@ export function moedas(parent, n = 15, seed = 8) {   // "R$" verdes caindo e sum
   const ms = Array.from({ length: n }, () => { const c = g({}, gg); el('circle', { r: 34, fill: '#3fd26a', stroke: '#0a5a2a', 'stroke-width': 6 }, c); const tx = el('text', { y: 14, 'text-anchor': 'middle', 'font-family': 'Anton', 'font-size': 36, fill: '#0a3a1a' }, c); tx.textContent = 'R$'; return { c, x: 200 + R() * 680, v: 300 + R() * 400, d: R() * 0.6, r: R() * 360 }; });
   return { set: (k) => ms.forEach((m) => { const u = Math.max(0, k - m.d); m.c.setAttribute('transform', `translate(${m.x} ${900 + u * m.v + 400 * u * u}) rotate(${m.r + u * 300})`); m.c.setAttribute('opacity', clamp(1 - u / 1.4)); }) };
 }
+
+// ---------- EP3 ----------
+export function ligacao(parent, nome = 'MÃE') {   // tela de chamada no celular
+  const gg = g({}, parent);
+  el('rect', { x: 260, y: 300, width: 560, height: 1000, rx: 60, fill: '#14161c', stroke: '#3a3e48', 'stroke-width': 10 }, gg);
+  el('rect', { x: 285, y: 350, width: 510, height: 900, rx: 36, fill: grad([[0, '#1a2a44'], [1, '#0a1220']]) }, gg);
+  const ond = g({ fill: 'none', stroke: '#3fd26a', 'stroke-width': 4 }, gg), os = [0, 1, 2].map(() => el('circle', { cx: 540, cy: 640 }, ond));
+  el('circle', { cx: 540, cy: 640, r: 110, fill: '#d09070' }, gg); el('path', { d: 'M440 760 q100 -110 200 0 Z', fill: '#7aa0c0' }, gg);
+  el('path', { d: 'M440 600 q100 -120 200 0 q-20 -60 -100 -70 q-80 10 -100 70 Z', fill: '#9a9a9a' }, gg);
+  const t1 = el('text', { x: 540, y: 860, 'text-anchor': 'middle', 'font-family': 'Anton', 'font-size': 84, fill: '#fff' }, gg); t1.textContent = nome;
+  const t2 = el('text', { x: 540, y: 930, 'text-anchor': 'middle', 'font-family': 'Anton', 'font-size': 40, fill: '#9fe6ee' }, gg);
+  el('circle', { cx: 540, cy: 1130, r: 60, fill: '#e83a3a' }, gg);
+  return { g: gg, set: (t, seg) => { t2.textContent = `00:${String(Math.floor(seg)).padStart(2, '0')}`; os.forEach((c, i) => { const p = (t * 0.6 + i / 3) % 1; c.setAttribute('r', 120 + p * 130); c.setAttribute('opacity', 0.6 * (1 - p)); }); } };
+}
+export function janelaHabilidade(parent, nome = 'PROVOCAR', desc = 'Puxa todos os inimigos para você') {
+  const gg = g({}, parent);
+  el('rect', { x: 110, y: 640, width: 860, height: 420, rx: 26, fill: 'rgba(10,12,24,0.92)', stroke: '#ffd400', 'stroke-width': 6 }, gg);
+  const t0 = el('text', { x: 540, y: 715, 'text-anchor': 'middle', 'font-family': 'Anton', 'font-size': 40, fill: '#ffd400' }, gg); t0.textContent = 'NOVA HABILIDADE';
+  const ic = g({ transform: 'translate(270 880)' }, gg);
+  el('rect', { x: -95, y: -95, width: 190, height: 190, rx: 24, fill: '#3a0e12', stroke: '#e83a3a', 'stroke-width': 6 }, ic);
+  for (const r of [30, 55, 80]) el('circle', { r, fill: 'none', stroke: '#ff5050', 'stroke-width': 8, opacity: 1 - r / 110 }, ic);
+  el('path', { d: 'M-16 -40 h32 l-6 50 h-20 Z M-12 20 h24 v20 h-24 Z', fill: '#fff' }, ic);
+  const t1 = el('text', { x: 400, y: 870, 'font-family': 'Anton', 'font-size': 88, fill: '#fff' }, gg); t1.textContent = nome;
+  const t2 = el('text', { x: 400, y: 935, 'font-family': 'Anton', 'font-size': 34, fill: '#c8d0e0' }, gg); t2.textContent = desc;
+  const t3 = el('text', { x: 400, y: 990, 'font-family': 'Anton', 'font-size': 30, fill: '#ff8a8a' }, gg); t3.textContent = 'RECARGA: 8s';
+  return gg;
+}
+export function ondasProvocar(parent) {   // anéis vermelhos saindo do herói
+  const gg = g({ fill: 'none', stroke: '#ff3a3a' }, parent), rs = [0, 1, 2, 3].map(() => el('circle', { 'stroke-width': 14 }, gg));
+  return { g: gg, set: (t, k = 1, cx = 540, cy = 1400) => rs.forEach((c, i) => { const p = (t * 1.3 + i / 4) % 1; c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', 80 + p * 620); c.setAttribute('opacity', k * 0.8 * (1 - p)); c.setAttribute('stroke-width', 18 * (1 - p) + 2); }) };
+}
+export function boneco(parent) {   // boneco de treino
+  const gg = g({}, parent);
+  el('rect', { x: -12, y: -520, width: 24, height: 520, fill: '#6a4a2a' }, gg);
+  el('ellipse', { cx: 0, cy: -380, rx: 110, ry: 150, fill: '#c8a870' }, gg);
+  el('circle', { cy: -580, r: 70, fill: '#c8a870' }, gg);
+  el('path', { d: 'M-110 -400 h220 M-90 -330 h180', stroke: '#8a6a3a', 'stroke-width': 10 }, gg);
+  el('circle', { cy: -380, r: 40, fill: 'none', stroke: '#b02020', 'stroke-width': 10 }, gg);
+  return gg;
+}
+export function bau(parent) {   // baú de madeira e ferro que abre com brilho
+  const gg = g({}, parent);
+  const luz = el('circle', { cy: -200, r: 260, fill: L.P.brilho, opacity: 0 }, gg);
+  el('rect', { x: -170, y: -180, width: 340, height: 180, rx: 14, fill: '#7a4e2e', stroke: '#3a2614', 'stroke-width': 8 }, gg);
+  el('rect', { x: -170, y: -110, width: 340, height: 22, fill: '#8a8a94' }, gg);
+  const tampa = g({}, gg);
+  el('path', { d: 'M-170 -180 q170 -130 340 0 Z', fill: '#8a5a32', stroke: '#3a2614', 'stroke-width': 8 }, tampa);
+  el('rect', { x: -22, y: -200, width: 44, height: 50, rx: 8, fill: '#d4a23a' }, tampa);
+  return { g: gg, set: (k) => { tampa.setAttribute('transform', `translate(0 ${-180}) rotate(${-70 * ease(k)} -170 0) translate(0 180)`); luz.setAttribute('opacity', 0.9 * ease(k)); } };
+}
+export function lojaArmadura(parent) {   // vitrine da loja com armadura de bronze e etiqueta de preço
+  const root = g({}, parent);
+  el('rect', { width: 1080, height: 1920, fill: grad([[0, '#2a1e16'], [1, '#120c08']]) }, root);
+  for (let i = 0; i < 6; i++) el('rect', { x: 40 + i * 170, y: 220, width: 150, height: 30, fill: '#4a3424' }, root);
+  const lamp = el('path', { d: 'M540 160 L300 1500 L780 1500 Z', fill: 'rgba(255,210,140,0.10)' }, root);
+  const arm = g({ transform: 'translate(540 980)' }, root);
+  el('rect', { x: -14, y: 200, width: 28, height: 420, fill: '#3a2a1e' }, arm); el('rect', { x: -150, y: 600, width: 300, height: 30, rx: 10, fill: '#3a2a1e' }, arm);
+  const bz = grad([[0, '#e8a868'], [0.5, '#b8743a'], [1, '#7a4a22']]);
+  el('path', { d: 'M-210 -260 Q0 -330 210 -260 L190 120 Q0 180 -190 120 Z', fill: bz, stroke: '#5a3414', 'stroke-width': 8 }, arm);
+  for (const s of [-1, 1]) el('ellipse', { cx: s * 230, cy: -250, rx: 120, ry: 80, fill: bz, stroke: '#5a3414', 'stroke-width': 6 }, arm);
+  el('path', { d: 'M0 -300 V140', stroke: '#7a4a22', 'stroke-width': 10 }, arm);
+  el('path', { d: 'M-150 -120 Q0 -60 150 -120', fill: 'none', stroke: '#ffd8a0', 'stroke-width': 8, opacity: 0.6 }, arm);
+  el('path', { d: 'M-110 -440 Q0 -520 110 -440 L100 -330 Q0 -300 -100 -330 Z', fill: bz, stroke: '#5a3414', 'stroke-width': 6 }, arm);  // elmo
+  el('rect', { x: -70, y: -400, width: 140, height: 18, fill: '#2a1a0e' }, arm);
+  const brilho = el('path', { d: 'M-120 -200 l40 -40 l40 40 l-40 40 Z', fill: '#fff', opacity: 0 }, arm);
+  const tag = g({ transform: 'translate(800 1240) rotate(6)' }, root);
+  el('rect', { x: -170, y: -110, width: 340, height: 220, rx: 20, fill: '#f4ecd8', stroke: '#c8a040', 'stroke-width': 8 }, tag);
+  const tt = el('text', { y: -40, 'text-anchor': 'middle', 'font-family': 'Anton', 'font-size': 40, fill: '#3a2a10' }, tag); tt.textContent = 'ARMADURA DE BRONZE';
+  const tp = el('text', { y: 60, 'text-anchor': 'middle', 'font-family': 'Anton', 'font-size': 92, fill: '#c02020' }, tag); tp.textContent = 'R$ 800';
+  const st = el('text', { x: 280, y: 1640, 'text-anchor': 'middle', 'font-family': 'Anton', 'font-size': 44, fill: '#ffd8a0' }, root); st.textContent = 'DEFESA +12';
+  return { g: root, set: (t) => { brilho.setAttribute('opacity', Math.max(0, Math.sin(t * 2.2)) ** 6); brilho.setAttribute('transform', `translate(${(t * 140) % 300} 0)`); } };
+}
