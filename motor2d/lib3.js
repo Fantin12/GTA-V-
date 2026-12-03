@@ -202,3 +202,76 @@ export function lojaArmadura(parent) {   // vitrine da loja com armadura de bron
   const st = el('text', { x: 280, y: 1640, 'text-anchor': 'middle', 'font-family': 'Anton', 'font-size': 44, fill: '#ffd8a0' }, root); st.textContent = 'DEFESA +12';
   return { g: root, set: (t) => { brilho.setAttribute('opacity', Math.max(0, Math.sin(t * 2.2)) ** 6); brilho.setAttribute('transform', `translate(${(t * 140) % 300} 0)`); } };
 }
+
+// ---------- EP4 ----------
+export function minaTunel(parent, { fundo = false } = {}) {   // túnel com escoras de madeira, trilhos e lampiões
+  const root = g({}, parent);
+  el('rect', { width: 1080, height: 1920, fill: grad([[0, '#1a140e'], [0.6, '#241a12'], [1, '#120c08']]) }, root);
+  el('path', { d: 'M0 300 Q540 120 1080 300 L1080 1920 L0 1920 Z', fill: '#2e2218' }, root);
+  for (let i = 0; i < 26; i++) el('circle', { cx: (i * 173) % 1080, cy: 380 + (i * 97) % 900, r: 18 + (i % 4) * 10, fill: '#3a2c1e', opacity: 0.6 }, root);  // pedras
+  const fx = fundo ? [540] : [90, 990];
+  for (const x of fx) { el('rect', { x: x - 30, y: 360, width: 60, height: 1200, fill: '#5a3e22' }, root); }
+  if (!fundo) el('rect', { x: 60, y: 330, width: 960, height: 60, fill: '#6a4a2a' }, root);
+  const lamps = [];
+  for (const x of fundo ? [300, 780] : [180, 900]) { el('line', { x1: x, y1: 390, x2: x, y2: 470, stroke: '#222', 'stroke-width': 4 }, root); el('rect', { x: x - 26, y: 470, width: 52, height: 70, rx: 10, fill: '#3a3a40' }, root); lamps.push(el('circle', { cx: x, cy: 505, r: 120, fill: L.P.brilho, opacity: 0.5 }, root)); }
+  el('rect', { y: 1560, width: 1080, height: 360, fill: '#1a120c' }, root);
+  const trilhos = g({}, root);
+  for (let i = 0; i < 12; i++) el('rect', { x: i * 100 - 10, y: 1700, width: 60, height: 30, fill: '#4a3420' }, trilhos);   // dormentes
+  for (const y of [1690, 1740]) el('rect', { y, width: 1080, height: 12, fill: '#8a8a94' }, trilhos);
+  return { g: root, trilhos, set: (t) => lamps.forEach((l, i) => l.setAttribute('opacity', 0.42 + 0.08 * Math.sin(t * 9 + i * 2))) };
+}
+// goblin de pé em (0,0), virado para a direita. set({ t, anda, morto, atira, rei })
+export function goblin(parent, { rei = false, seed = 1 } = {}) {
+  const root = g({}, parent), body = g({}, root), ph = seed * 1.7;
+  const pele = rei ? '#6a8a3a' : '#7aa04a', roupa = rei ? '#7a2a2a' : '#5a4a30', s = rei ? 1.5 : 1;
+  const sc = g({ transform: `scale(${s})` }, body);
+  const pernas = [-25, 25].map((x) => el('rect', { x: x - 12, y: -110, width: 24, height: 110, rx: 10, fill: '#3a3020' }, sc));
+  el('path', { d: 'M-60 -260 Q0 -290 60 -260 L55 -110 L-55 -110 Z', fill: roupa }, sc);
+  const braco = g({ transform: 'translate(40 -230)' }, sc);
+  el('rect', { x: 0, y: -10, width: 70, height: 22, rx: 10, fill: pele }, braco);
+  const funda = g({ transform: 'translate(70 0)' }, braco); el('path', { d: 'M0 0 l20 -30 M0 0 l20 30 M20 -30 Q40 0 20 30', fill: 'none', stroke: '#6a4a2a', 'stroke-width': 6 }, funda);
+  el('circle', { cy: -330, r: 70, fill: pele }, sc);
+  for (const sx of [-1, 1]) el('path', { d: `M${sx * 55} -350 l${sx * 80} -40 l${-sx * 40} 60 Z`, fill: pele }, sc);   // orelhas
+  for (const sx of [-1, 1]) el('circle', { cx: 25 + sx * 20, cy: -340, r: 11, fill: '#ffd400' }, sc);
+  el('path', { d: 'M15 -305 l20 0 l-10 12 Z', fill: '#fff' }, sc); el('path', { d: 'M5 -308 h50', stroke: '#2a1a0a', 'stroke-width': 5 }, sc);
+  if (rei) { el('path', { d: 'M-55 -390 l15 -55 l25 35 l15 -45 l15 45 l25 -35 l15 55 Z', fill: '#c87a3a', stroke: '#7a4a1a', 'stroke-width': 5 }, sc); }   // coroa de ferrugem
+  const pedra = el('circle', { r: 10, fill: '#8a8a8a', opacity: 0 }, root);
+  return { g: root, set: ({ t = 0, anda = 0, morto = false, atira = -1 } = {}) => {
+    pernas.forEach((p, i) => p.setAttribute('transform', `rotate(${anda * 25 * Math.sin(t * 14 + ph + i * Math.PI)} ${p.getAttribute('x') * 1 + 12} -110)`));
+    body.setAttribute('transform', morto ? 'translate(0 -30) rotate(90 0 -60)' : `translate(0 ${-anda * 6 * Math.abs(Math.sin(t * 14 + ph))})`);
+    braco.setAttribute('transform', `translate(40 -230) rotate(${atira >= 0 && atira < 0.3 ? -40 : 0})`);
+    if (atira >= 0 && atira < 0.6) { pedra.setAttribute('opacity', 1); pedra.setAttribute('cx', 120 * s + atira * 900); pedra.setAttribute('cy', -240 * s + 400 * atira * atira); } else pedra.setAttribute('opacity', 0);
+  } };
+}
+export function carrinho(parent) {   // carrinho de mina
+  const gg = g({}, parent);
+  el('path', { d: 'M-170 -200 h340 l-30 170 h-280 Z', fill: '#5a5a64', stroke: '#2a2a30', 'stroke-width': 8 }, gg);
+  el('rect', { x: -170, y: -215, width: 340, height: 24, fill: '#7a7a84' }, gg);
+  const rodas = [-100, 100].map((x) => { const r = g({ transform: `translate(${x} -20)` }, gg); el('circle', { r: 38, fill: '#2a2a30' }, r); el('line', { x1: -30, y1: 0, x2: 30, y2: 0, stroke: '#8a8a94', 'stroke-width': 6 }, r); return r; });
+  const fais = g({ fill: '#ffd060' }, gg), fs = Array.from({ length: 8 }, () => el('circle', { r: 5 }, fais));
+  return { g: gg, set: (t, vel = 1) => { rodas.forEach((r, i) => r.setAttribute('transform', `translate(${[-100, 100][i]} -20) rotate(${t * 900 * vel})`)); fs.forEach((f, i) => { const p = (t * 4 + i / 8) % 1; f.setAttribute('cx', 150 + p * 140); f.setAttribute('cy', -10 - p * 60 * Math.sin(i)); f.setAttribute('opacity', vel > 0.2 ? 1 - p : 0); }); } };
+}
+export function janelaItem(parent, { nome, grau, atributo, cor = '#c87a3a' }) {   // janela de item estilo MMO
+  const gg = g({}, parent);
+  el('rect', { x: 110, y: 560, width: 860, height: 440, rx: 24, fill: 'rgba(10,12,24,0.93)', stroke: cor, 'stroke-width': 7 }, gg);
+  const t0 = el('text', { x: 540, y: 640, 'text-anchor': 'middle', 'font-family': 'Anton', 'font-size': 40, fill: cor }, gg); t0.textContent = 'ITEM MELHORADO';
+  const ic = g({ transform: 'translate(270 800) scale(0.38)' }, gg); L.escudoTorre(ic, {});
+  el('rect', { x: 165, y: 680, width: 210, height: 250, rx: 20, fill: 'none', stroke: cor, 'stroke-width': 5 }, gg);
+  const t1 = el('text', { x: 410, y: 760, 'font-family': 'Anton', 'font-size': 56, fill: '#fff' }, gg); t1.textContent = nome;
+  const t2 = el('text', { x: 410, y: 830, 'font-family': 'Anton', 'font-size': 46, fill: cor }, gg); t2.textContent = grau;
+  const t3 = el('text', { x: 410, y: 900, 'font-family': 'Anton', 'font-size': 46, fill: '#3fd26a' }, gg); t3.textContent = atributo;
+  return gg;
+}
+export function portaCorvo(parent) {   // porta de pedra com corvo de prata
+  const root = g({}, parent);
+  el('rect', { width: 1080, height: 1920, fill: grad([[0, '#0c0a0c'], [1, '#1a1418']]) }, root);
+  el('path', { d: 'M240 1600 V700 Q540 420 840 700 V1600 Z', fill: '#2a2630', stroke: '#4a4450', 'stroke-width': 20 }, root);
+  for (let i = 0; i < 6; i++) el('line', { x1: 260, y1: 800 + i * 140, x2: 820, y2: 800 + i * 140, stroke: '#1a1820', 'stroke-width': 8 }, root);
+  const corvo = g({ transform: 'translate(540 980)' }, root);
+  const halo = el('circle', { r: 220, fill: grad([[0, 'rgba(200,210,230,0.6)'], [1, 'rgba(200,210,230,0)']], { radial: true, cx: 0.5, cy: 0.5, r: 0.5 }) }, corvo);
+  el('path', { d: 'M-160 0 Q-60 -40 0 -100 Q60 -40 160 0 Q60 -10 20 30 L0 120 L-20 30 Q-60 -10 -160 0 Z', fill: '#c8ccd6', stroke: '#8a8e98', 'stroke-width': 6 }, corvo);
+  el('circle', { cx: 0, cy: -100, r: 34, fill: '#c8ccd6' }, corvo); el('path', { d: 'M28 -104 l40 10 l-40 10 Z', fill: '#8a8e98' }, corvo);
+  const olho = el('circle', { cx: 10, cy: -108, r: 8, fill: '#e83a3a' }, corvo);
+  el('rect', { y: 1600, width: 1080, height: 320, fill: '#0e0c0e' }, root);
+  return { g: root, set: (t) => { halo.setAttribute('opacity', 0.5 + 0.4 * Math.sin(t * 2)); olho.setAttribute('opacity', Math.sin(t * 3) > 0 ? 1 : 0.3); } };
+}
