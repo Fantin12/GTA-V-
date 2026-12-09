@@ -1,0 +1,327 @@
+{
+  "candidatos_da_semana": [
+    {
+      "nome": "Marina Ruy Barbosa x Walcyr Carrasco",
+      "o_que_aconteceu": "No Roda Viva (7/12), Walcyr disse que 'se vingou' matando a personagem Nicole de Amor à Vida (2013) porque Marina não raspou o cabelo. Em 8/12 ela negou que houvesse acordo e relatou pressão nos bastidores.",
+      "por_que_em_alta": "Treta antiga de novela reaberta ao vivo, com resposta da atriz no dia seguinte; dominou portais de famosos em 8/12.",
+      "n_fontes": 10
+    },
+    {
+      "nome": "Karoline Lima",
+      "o_que_aconteceu": "Posts racistas e transfóbicos de 2012 voltaram a circular; ela pediu desculpas em vídeo em 1/12, saiu do X e, segundo a imprensa, perdeu contratos. Reapareceu em 7/12.",
+      "por_que_em_alta": "Repercussão diária desde 1/12, reação de outros famosos e especulação sobre BBB 27.",
+      "n_fontes": 8
+    },
+    {
+      "nome": "Léo Foguete",
+      "o_que_aconteceu": "Eliminado do Dança dos Famosos em 22/11 por diferença mínima; noiva criticou o resultado e ele disse ter ficado chateado.",
+      "por_que_em_alta": "Entrevista recente sobre a saída e debate sobre as notas do júri.",
+      "n_fontes": 4
+    },
+    {
+      "nome": "Eliana",
+      "o_que_aconteceu": "Apagou um vídeo de reflexão depois de críticas sobre o desperdício de água na gravação.",
+      "por_que_em_alta": "Crítica viral nas redes.",
+      "n_fontes": 1
+    },
+    {
+      "nome": "Pink (cantora)",
+      "o_que_aconteceu": "Anunciou o divórcio de Carey Hart após cerca de 20 anos de casamento (8/12).",
+      "por_que_em_alta": "Notícia internacional repercutida no Brasil.",
+      "n_fontes": 1
+    }
+  ],
+  "escolhido": {
+    "nome": "Marina Ruy Barbosa x Walcyr Carrasco",
+    "motivo": "Tem começo (2013), meio (Roda Viva, 7/12) e fim (resposta dela e situação atual), com muitas fontes e nada de acusação criminal. Karoline Lima tem mais busca, mas envolve posts feitos aos 16 anos e racismo, o que pede mais cuidado do que cabe em 1 minuto. Categoria: atores/TV (varia em relação a influenciadores e reality)."
+  },
+  "personagem": {
+    "aparencia": "Duas figuras 2D genéricas. ELA: jovem, cabelo longo, ondulado e ruivo vivo, até a cintura, pele clara com sardas estilizadas (sem traços do rosto real). ELE: homem maduro, careca ou com pouco cabelo grisalho, óculos redondos de aro escuro.",
+    "roupa": "ELA: vestido verde-esmeralda simples (em 2013) e blazer bege (em 2026). ELE: camisa social clara com caneta no bolso e um roteiro de papel na mão.",
+    "cor_marcante": "Ruivo/laranja para ela; azul-marinho para ele. Fundo de estúdio de TV em roxo escuro."
+  },
+  "cenas": [
+    {
+      "parte": "GANCHO",
+      "fala": "Walcyr Carrasco admitiu: matou uma personagem por vingança. E a atriz era Marina Ruy Barbosa.",
+      "cenario": "Fundo preto com holofote; roteiro de novela flutuando.",
+      "acao": "Personagem dele risca um nome no roteiro com caneta vermelha; corte rápido para a silhueta ruiva dela se virando.",
+      "data": "",
+      "destaque": "MATOU POR VINGANÇA?",
+      "enfase": ["vingança", "Marina Ruy Barbosa"],
+      "contador": "",
+      "efeito": "flash",
+      "impacto": true,
+      "selo": ""
+    },
+    {
+      "parte": "PROMESSA",
+      "fala": "Vou te contar o que rolou em 4 passos.",
+      "cenario": "Tela dividida: ele à esquerda, ela à direita.",
+      "acao": "Os dois cruzam os braços, de costas um para o outro.",
+      "data": "",
+      "destaque": "4 PASSOS",
+      "enfase": ["4"],
+      "contador": "0/4",
+      "efeito": "",
+      "impacto": false,
+      "selo": ""
+    },
+    {
+      "parte": "ORIGEM",
+      "fala": "Tudo começou em 2013, na novela Amor à Vida. Marina vivia a jovem Nicole.",
+      "cenario": "Mansão estilizada; claquete com '2013'.",
+      "acao": "Ela, de vestido verde, aparece no set e acena; claquete bate.",
+      "data": "2013",
+      "destaque": "AMOR À VIDA",
+      "enfase": ["2013", "Nicole"],
+      "contador": "1/4",
+      "efeito": "",
+      "impacto": false,
+      "selo": "PARTE 1/4"
+    },
+    {
+      "parte": "ORIGEM",
+      "fala": "A personagem ia raspar a cabeça. Mas Marina, com 17 anos, disse não.",
+      "cenario": "Camarim com espelho de lâmpadas; máquina de cortar cabelo na bancada.",
+      "acao": "Ela olha a máquina, segura o próprio cabelo e balança a cabeça negando.",
+      "data": "2013",
+      "destaque": "ELA DISSE NÃO",
+      "enfase": ["17", "não"],
+      "contador": "",
+      "efeito": "",
+      "impacto": false,
+      "selo": ""
+    },
+    {
+      "parte": "ESCALADA 1",
+      "fala": "Nicole morreu na história e voltou como fantasma. E o assunto ficou guardado por 13 anos.",
+      "cenario": "Igreja estilizada que vira névoa azul.",
+      "acao": "A personagem fica translúcida, com contorno de fantasma; um calendário folheia rápido de 2013 a 2026.",
+      "data": "2013 → 2026",
+      "destaque": "VIROU FANTASMA",
+      "enfase": ["fantasma", "13"],
+      "contador": "",
+      "efeito": "glitch",
+      "impacto": false,
+      "selo": ""
+    },
+    {
+      "parte": "ESCALADA 2",
+      "fala": "Até segunda, 7 de dezembro. No Roda Viva, Walcyr disse que estava combinado ela raspar.",
+      "cenario": "Estúdio de entrevista circular, genérico, sem logotipo; cartão recriado: 'Roda Viva – TV Cultura – 07/12/2026'.",
+      "acao": "Ele, sentado no centro, gesticula falando; câmera gira em volta.",
+      "data": "07/12/2026",
+      "destaque": "\"ESTAVA COMBINADO\"",
+      "enfase": ["7 de dezembro", "combinado"],
+      "contador": "2/4",
+      "efeito": "notificação de celular",
+      "impacto": false,
+      "selo": "PARTE 2/4"
+    },
+    {
+      "parte": "ESCALADA 2 (IMPACTO)",
+      "fala": "E soltou: \"Me vinguei totalmente, matei a personagem e transformei em fantasma.\"",
+      "cenario": "Close no estúdio, luz vermelha.",
+      "acao": "Ele bate o roteiro na mesa; a citação surge em cartão com aspas e a fonte.",
+      "data": "07/12/2026",
+      "destaque": "\"ME VINGUEI\"",
+      "enfase": ["vinguei", "matei"],
+      "contador": "",
+      "efeito": "tremor de câmera",
+      "impacto": true,
+      "selo": ""
+    },
+    {
+      "parte": "REHOOK",
+      "fala": "Mas o pior ainda não tinha acontecido.",
+      "cenario": "Tela escurece; só um celular aceso.",
+      "acao": "O celular dela vibra sobre a mesa.",
+      "data": "",
+      "destaque": "",
+      "enfase": ["pior"],
+      "contador": "",
+      "efeito": "notificação de celular",
+      "impacto": false,
+      "selo": ""
+    },
+    {
+      "parte": "VIRADA",
+      "fala": "No dia seguinte, Marina respondeu nas redes: segundo ela, esse acordo nunca existiu.",
+      "cenario": "Quarto claro; cartão recriado de post: 'Marina Ruy Barbosa – 08/12/2026'.",
+      "acao": "Ela, de blazer bege, digita no celular com expressão firme.",
+      "data": "08/12/2026",
+      "destaque": "ACORDO NUNCA EXISTIU",
+      "enfase": ["nunca existiu"],
+      "contador": "3/4",
+      "efeito": "",
+      "impacto": false,
+      "selo": "PARTE 3/4"
+    },
+    {
+      "parte": "VIRADA (IMPACTO)",
+      "fala": "E contou que, nos bastidores, ouviu que poderia nunca mais trabalhar na Globo se não obedecesse.",
+      "cenario": "Corredor de bastidores escuro, portas de camarim.",
+      "acao": "Sombras de pessoas genéricas (sem rosto) cercam a versão jovem dela; ela segura o cabelo e mantém a postura.",
+      "data": "2013 (relato de 08/12/2026)",
+      "destaque": "\"NUNCA MAIS\"",
+      "enfase": ["nunca mais", "bastidores"],
+      "contador": "",
+      "efeito": "tremor de câmera",
+      "impacto": true,
+      "selo": ""
+    },
+    {
+      "parte": "O QUE SE SABE vs. BOATO",
+      "fala": "Confirmado: a fala dele no Roda Viva e a resposta dela. O acordo? Só existe a palavra de cada um.",
+      "cenario": "Fundo neutro dividido ao meio.",
+      "acao": "Selo verde 'CONFIRMADO' carimba à esquerda; selo cinza 'NÃO CONFIRMADO' carimba à direita, sobre a palavra 'ACORDO'.",
+      "data": "",
+      "destaque": "CONFIRMADO / NÃO CONFIRMADO",
+      "enfase": ["Confirmado", "palavra de cada um"],
+      "contador": "4/4",
+      "efeito": "flash",
+      "impacto": false,
+      "selo": "PARTE 4/4"
+    },
+    {
+      "parte": "COMO ESTÁ HOJE",
+      "fala": "Hoje, Walcyr diz que os dois já conversaram e não descarta novo trabalho juntos.",
+      "cenario": "Os dois personagens em lados opostos de uma mesa de roteiro.",
+      "acao": "Ele estende um roteiro novo; ela olha, sem pegar ainda.",
+      "data": "dezembro de 2026",
+      "destaque": "NOVO TRABALHO?",
+      "enfase": ["já conversaram", "novo trabalho"],
+      "contador": "",
+      "efeito": "",
+      "impacto": false,
+      "selo": ""
+    },
+    {
+      "parte": "PERGUNTA",
+      "fala": "E você: quem tem razão nessa história? Comenta aqui.",
+      "cenario": "Tela dividida com os dois.",
+      "acao": "Os dois olham para a câmera; balões '1' e '2' aparecem sobre cada um.",
+      "data": "",
+      "destaque": "QUEM TEM RAZÃO?",
+      "enfase": ["razão"],
+      "contador": "",
+      "efeito": "",
+      "impacto": false,
+      "selo": ""
+    },
+    {
+      "parte": "LOOP",
+      "fala": "Porque 13 anos depois, um autor de novela admitiu…",
+      "cenario": "Volta ao fundo preto com holofote da cena 1.",
+      "acao": "Ele levanta a caneta vermelha sobre o roteiro (mesmo quadro inicial).",
+      "data": "",
+      "destaque": "",
+      "enfase": ["13", "admitiu"],
+      "contador": "",
+      "efeito": "",
+      "impacto": false,
+      "selo": ""
+    }
+  ],
+  "confirmado_vs_boato": {
+    "confirmado": [
+      "Walcyr deu entrevista ao Roda Viva (TV Cultura) em 7/12/2026 e falou do caso.",
+      "Walcyr disse que o corte de cabelo estava combinado e que se vingou matando a personagem e a transformando em fantasma.",
+      "Em Amor à Vida (2013), Marina, então com 17 anos, interpretou Nicole e não raspou o cabelo; a personagem morreu e voltou como fantasma.",
+      "Marina respondeu em 8/12/2026, negou o acordo e relatou ter ouvido nos bastidores que poderia não trabalhar mais na emissora.",
+      "Os dois dizem ter conversado sobre o assunto anos depois; Walcyr não descarta trabalhar com ela de novo."
+    ],
+    "nao_confirmado": [
+      "Se houve ou não acordo prévio para raspar o cabelo: só existem as versões opostas dos dois.",
+      "Quem, nos bastidores, teria feito a pressão relatada por Marina: ela não nomeou ninguém, e a emissora não se manifestou nas reportagens encontradas."
+    ]
+  },
+  "loop_final": "Porque 13 anos depois, um autor de novela admitiu… → (recomeça) Walcyr Carrasco admitiu: matou uma personagem por vingança.",
+  "publicacao": {
+    "titulos": [
+      "Walcyr matou personagem de Marina Ruy por vingança? 😳",
+      "Marina Ruy Barbosa x Walcyr: a treta de 13 anos 🔥",
+      "O motivo REAL da morte de Nicole em Amor à Vida 👻"
+    ],
+    "capa": "MATOU POR VINGANÇA?",
+    "descricao": "Walcyr Carrasco disse no Roda Viva que se vingou de Marina Ruy Barbosa em Amor à Vida. No dia seguinte, ela negou o acordo e contou o que viveu nos bastidores.\nAnimação feita com auxílio de IA. Personagens ilustrativos. Fontes nos comentários fixados.",
+    "hashtags": [
+      "#MarinaRuyBarbosa",
+      "#WalcyrCarrasco",
+      "#AmorAVida",
+      "#RodaViva",
+      "#novela",
+      "#fofoca",
+      "#famosos",
+      "#shorts"
+    ],
+    "comentario_fixado": "📌 FONTES: Entrevista de Walcyr Carrasco ao Roda Viva (TV Cultura, 07/12/2026) e resposta de Marina Ruy Barbosa nas redes (08/12/2026), conforme noticiado por O Tempo, Metrópoles, Terra, NSC Total, Diário do Nordeste, Correio Braziliense (TV Prime) e AdoroCinema. Personagens são ilustrações, não as pessoas reais. E aí, quem tem razão?"
+  },
+  "fontes_dos_fatos": [
+    {
+      "fato": "Walcyr falou do caso no Roda Viva na segunda-feira, 7/12/2026",
+      "fonte_1": "https://quenty.com.br/resumo/8-dezembro-2026/walcyr-carrasco-diz-que-se-sentiu-traido-por-marina-ruy-barbosa-e-que-se-vingou-matando-nicole-em-amor-a-vida",
+      "fonte_2": "https://www.metropoles.com/celebridades/marina-ruy-barbosa-rebate-walcyr-e-revela-ameaca-apos-recusar-raspar-cabelo",
+      "data": "07/12/2026"
+    },
+    {
+      "fato": "Walcyr disse que estava combinado ela raspar o cabelo",
+      "fonte_1": "https://www.otempo.com.br/entretenimento/2026/12/8/marina-ruy-barbosa-rebate-walcyr-carrasco-e-nega-acordo-para-raspar-a-cabeca-em-novela",
+      "fonte_2": "https://www.nsctotal.com.br/entretenimento/walcyr-carrasco-admite-vinganca-contra-marina-ruy-barbosa-apos-ela-se-recusar-a-raspar-o-cabelo-e-atriz-rebate-o-autor",
+      "data": "07/12/2026"
+    },
+    {
+      "fato": "Citação: \"Me vinguei totalmente, matei a personagem e transformei em fantasma\" (10 palavras)",
+      "fonte_1": "https://quenty.com.br/resumo/8-dezembro-2026/walcyr-carrasco-diz-que-se-sentiu-traido-por-marina-ruy-barbosa-e-que-se-vingou-matando-nicole-em-amor-a-vida",
+      "fonte_2": "https://www.adorocinema.com/noticias/series/noticia-1000236039/",
+      "data": "07/12/2026"
+    },
+    {
+      "fato": "Em Amor à Vida (2013), Marina interpretou Nicole, que morreu e voltou como fantasma",
+      "fonte_1": "https://www.otempo.com.br/entretenimento/2026/12/8/marina-ruy-barbosa-rebate-walcyr-carrasco-e-nega-acordo-para-raspar-a-cabeca-em-novela",
+      "fonte_2": "https://www.terra.com.br/diversao/tv/walcyr-carrasco-revela-vinganca-contra-marina-ruy-barbosa-brutalmente,bc9046b9dc5b853a65daebda2a5b360fo41tkjwj.html",
+      "data": "2013"
+    },
+    {
+      "fato": "Marina tinha 17 anos na época",
+      "fonte_1": "https://www.adorocinema.com/noticias/series/noticia-1000236039/",
+      "fonte_2": "https://www.otempo.com.br/opiniao/diego-laureano/2026/12/8/marina-ruy-barbosa-rebate-walcyr-carrasco-expoe-ameaca-nos-bastidores-da-globo-e-revela-o-que-aconteceu-em-novela",
+      "data": "2013"
+    },
+    {
+      "fato": "Marina respondeu em 8/12/2026 e negou que houvesse acordo",
+      "fonte_1": "https://www.otempo.com.br/entretenimento/2026/12/8/marina-ruy-barbosa-rebate-walcyr-carrasco-e-nega-acordo-para-raspar-a-cabeca-em-novela",
+      "fonte_2": "https://tvprime.correiobraziliense.com.br/noticia/417315/celebridades/marina-ruy-barbosa-rebate-walcyr-carrasco-apos-declaracao-sobre-polemica-em-amor-a-vida-uma-pena-08122026",
+      "data": "08/12/2026"
+    },
+    {
+      "fato": "Segundo Marina, ela ouviu nos bastidores que poderia nunca mais trabalhar na emissora se não obedecesse",
+      "fonte_1": "https://www.metropoles.com/celebridades/marina-ruy-barbosa-rebate-walcyr-e-revela-ameaca-apos-recusar-raspar-cabelo",
+      "fonte_2": "https://www.otempo.com.br/opiniao/diego-laureano/2026/12/8/marina-ruy-barbosa-rebate-walcyr-carrasco-expoe-ameaca-nos-bastidores-da-globo-e-revela-o-que-aconteceu-em-novela",
+      "data": "08/12/2026"
+    },
+    {
+      "fato": "Os dois conversaram sobre o caso anos depois; Walcyr não descarta trabalhar com ela de novo",
+      "fonte_1": "https://www.otempo.com.br/entretenimento/2026/12/8/marina-ruy-barbosa-rebate-walcyr-carrasco-e-nega-acordo-para-raspar-a-cabeca-em-novela",
+      "fonte_2": "https://quenty.com.br/resumo/8-dezembro-2026/walcyr-carrasco-diz-que-se-sentiu-traido-por-marina-ruy-barbosa-e-que-se-vingou-matando-nicole-em-amor-a-vida",
+      "data": "07–08/12/2026"
+    }
+  ],
+  "faltando": [
+    "FALTA: link do post original de Marina (as reportagens citam o X; confirmar a rede e a hora antes de montar o cartão recriado).",
+    "FALTA: link oficial do episódio do Roda Viva de 07/12/2026 (TV Cultura/YouTube) para o comentário fixado.",
+    "FALTA: abrir e conferir as reportagens em texto completo; o ambiente de pesquisa só leu os resumos dos buscadores, não as páginas.",
+    "FALTA: nome do canal e da série (os campos [NOME DO CANAL] e [NOME DA SÉRIE] continuam em aberto).",
+    "Ficou de fora por ter só 1 fonte encontrada: frases literais de Marina ('Só lamento', 'Uma pena', 'Nós dois sabemos') e se ela desejou sucesso a Walcyr."
+  ],
+  "revisao_de_qualidade": {
+    "gancho_sem_som_em_2s": "Sim: destaque 'MATOU POR VINGANÇA?' + caneta riscando o nome.",
+    "pergunta_ou_promessa_a_cada_10s": "Sim: contador 4 passos (~3 s), 'ficou guardado por 13 anos' (~15 s), citação de impacto (~22 s), rehook (~28 s), 'nunca mais' (~38 s), 'O acordo?' (~44 s), pergunta final.",
+    "palavras_totais": 179,
+    "duracao_estimada_1_15x": "cerca de 55–60 s",
+    "todo_fato_com_2_fontes": "Sim (ver fontes_dos_fatos). Citações sem 2 fontes foram retiradas.",
+    "acusacao_sem_condenacao": "Não há. A pressão nos bastidores aparece só como relato atribuído a Marina ('segundo ela', 'contou que'), sem nomear ninguém.",
+    "ultima_frase_volta_ao_gancho": "Sim: '…um autor de novela admitiu…' → 'Walcyr Carrasco admitiu…'"
+  }
+}
