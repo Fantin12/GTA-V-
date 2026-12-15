@@ -13,8 +13,8 @@ const FPS = 30;
 (async () => {
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
-  await page.addInitScript(t => { window.HEADLESS = true; window.TIMES = t.times; window.LINES = t.lines; }, timing);
-  await page.goto('file://' + path.resolve(__dirname, 'video.html'));
+  await page.addInitScript(t => { window.HEADLESS = true; window.TIMES = t.times; window.LINES = t.lines; if (t.starts) window.STARTS = t.starts; }, timing);
+  await page.goto('file://' + path.resolve(__dirname, process.env.PAGE || 'video.html'));
   await page.evaluate(() => document.fonts.ready);
   const total = timing.times[timing.times.length - 1];
 
