@@ -42,7 +42,7 @@
   .scene { position:absolute; inset:0; opacity:0; }
 
   /* Cena 1 */
-  .bigword { position:absolute; left:0; right:0; text-align:center; font-family:'Anton'; font-size:120px; letter-spacing:2px; }
+  .bigword { position:absolute; left:0; right:0; text-align:center; font-family:'Anton'; font-size:104px; letter-spacing:2px; }
   /* Cena 2 */
   .title1 { font-family:'Anton'; font-size:170px; line-height:.95; text-align:center; position:absolute; left:0; right:0; }
   .chip { position:absolute; left:50%; transform:translateX(-50%); font-family:'Inter'; font-weight:700; font-size:30px;
@@ -121,9 +121,9 @@
           <rect x="4" y="44" width="18" height="80" rx="9" fill="#000"/>
         </g>
       </svg>
-      <div class="bigword" id="w1" style="top:1420px">UMA NOITE DE CASAMENTO</div>
-      <div class="bigword" id="w2" style="top:1420px">UM APAGÃO</div>
-      <div class="bigword" id="w3" style="top:1420px;color:var(--red)">UMA QUEDA</div>
+      <div class="bigword" id="w1" style="top:1250px;line-height:1.05">UMA NOITE DE<br>CASAMENTO</div>
+      <div class="bigword" id="w2" style="top:1330px">UM APAGÃO</div>
+      <div class="bigword" id="w3" style="top:1330px;color:var(--red)">UMA QUEDA</div>
     </div>
 
     <!-- Cena 2: título -->
@@ -275,6 +275,7 @@ function captions(t){
   let i=0; while(i<T.length-2 && t>=T[i+1]) i++;
   const line=(L[i]||'').replace(/\[[^\]]*\]/g,'').trim();
   const cap=$('caption');
+  cap.style.opacity = i<2 ? 0 : 1;   // gancho e título já têm o texto na tela
   if(i!==lastCaption){ cap.innerHTML=''; line.split(/\s+/).filter(Boolean).forEach(w=>{const s=document.createElement('span'); s.textContent=w; cap.appendChild(s);}); lastCaption=i; }
   const spans=[...cap.children]; if(!spans.length) return;
   // Mostra janela de ~6 palavras em torno da palavra atual
