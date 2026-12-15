@@ -1,5 +1,5 @@
 // Renderiza video.html quadro a quadro e gera o MP4 com ffmpeg.
-// Uso: node render.js timing.json saida.mp4 [narracao.mp3] [musica.mp3]
+// Uso: node render.js timing.json saida.mp4 [narracao] [musica] [impactos]
 //      node render.js timing.json --stills pasta   (só alguns quadros de teste)
 const { chromium } = require('playwright');
 const { spawn } = require('child_process');
@@ -28,13 +28,17 @@ const FPS = 30;
     await browser.close(); return;
   }
 
+  // Entradas: 0 vídeo, 1 narração, 2 música, 3 impactos (opcional)
+  const sfx = process.argv[6];
   const args = ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(FPS), '-i', '-'];
   if (voice) args.push('-i', voice);
-  if (music) args.push('-stream_loop', '-1', '-i', music);
+  if (music) args.push('-i', music);
+  if (sfx) args.push('-i', sfx);
   if (voice && music) {
-    args.push('-filter_complex',
-      `[2:a]volume=0.22,afade=t=out:st=${total - 2}:d=2[m];[1:a]volume=1.15,adelay=300|300[v];[m][v]sidechaincompress=threshold=0.04:ratio=6:release=400[md];[md][v]amix=inputs=2:normalize=0[a]`,
-      '-map', '0:v', '-map', '[a]');
+    let f = `[1:a]asplit=2[v][vk];[2:a]volume=0.30,afade=t=in:d=1.5,afade=t=out:st=${total - 2.5}:d=2.5[m];` +
+      `[m][vk]sidechaincompress=threshold=0.03:ratio=8:attack=20:release=500[md];`;
+    f += sfx ? `[md][v][3:a]amix=inputs=3:normalize=0,alimiter=limit=0.95[a]` : `[md][v]amix=inputs=2:normalize=0,alimiter=limit=0.95[a]`;
+    args.push('-filter_complex', f, '-map', '0:v', '-map', '[a]');
   } else if (voice) {
     args.push('-map', '0:v', '-map', '1:a');
   }

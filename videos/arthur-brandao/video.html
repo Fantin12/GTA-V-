@@ -280,7 +280,7 @@ function captions(t){
   // Mostra janela de ~6 palavras em torno da palavra atual
   const start=T[i], dur=(T[i+1]-T[i])*0.94;
   const w=Math.floor(clamp((t-start)/dur,0,.999)*spans.length);
-  const win=6, from=Math.floor(w/win)*win;
+  const groups=Math.ceil(spans.length/5), win=Math.ceil(spans.length/groups), from=Math.floor(w/win)*win;
   spans.forEach((s,k)=>{ const vis=k>=from&&k<from+win; s.style.display=vis?'inline-block':'none'; s.className=k<=w&&vis?(k===w?'on now':'on'):''; });
 }
 
