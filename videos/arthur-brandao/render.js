@@ -16,6 +16,7 @@ const FPS = 30;
   await page.addInitScript(t => { window.HEADLESS = true; window.TIMES = t.times; window.LINES = t.lines; if (t.starts) window.STARTS = t.starts; }, timing);
   await page.goto('file://' + path.resolve(__dirname, process.env.PAGE || 'video.html'));
   await page.evaluate(() => document.fonts.ready);
+  await page.evaluate(() => window.photosReady ? window.photosReady() : 0);
   const total = timing.times[timing.times.length - 1];
 
   if (out === '--stills') {
